@@ -141,10 +141,10 @@ body.lang-ar .nav__logo{font-family:var(--font-display-ar);}
 }
 .hero-copy.visible{opacity:1;transform:translateY(0);}
 .hero-logo-reveal{
-  height:56px;width:auto;margin:0 auto 22px;
+  height:110px;width:auto;
   filter:invert(1) brightness(1.7);
-  opacity:0;transform:scale(0.85);
-  transition:opacity .8s ease, transform .8s ease;
+  opacity:0;transform:scale(1.4);
+  transition:opacity 1s ease, transform 1s ease;
 }
 .hero-copy.visible .hero-logo-reveal{opacity:1;transform:scale(1);}
 .hero-copy h1{
@@ -179,9 +179,10 @@ body.lang-ar .hero-copy h1{font-family:var(--font-display-ar);font-weight:700;}
   width:64px;height:64px;border:1px solid rgba(239,225,206,0.35);
   background:var(--charcoal-soft);display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:4px;cursor:pointer;
-  transition:border-color .2s ease,background .2s ease;
+  transition:border-color .3s ease,background .3s ease,opacity .3s ease;
 }
-.hero-tile:hover,.hero-tile.active{border-color:var(--buttercream);background:var(--fired-brick);}
+.hero-tile.dimmed{opacity:0.32;}
+.hero-tile:hover,.hero-tile.active{border-color:var(--buttercream);background:var(--fired-brick);opacity:1;}
 .hero-tile__swatch{width:22px;height:22px;flex:0 0 auto;}
 .hero-tile__label{font-size:9px;letter-spacing:.04em;text-transform:uppercase;color:var(--buttercream);opacity:.85;}
 .btn{
@@ -260,6 +261,11 @@ body.lang-ar .material-card h3{font-family:var(--font-display-ar);}
   display:flex;align-items:flex-end;padding:20px;
 }
 .portfolio-item__tex{position:absolute;inset:0;}
+.portfolio-item{position:relative;}
+.portfolio-item[style*="background-image"]::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top, rgba(23,21,20,0.75), rgba(23,21,20,0) 55%);
+}
 .portfolio-item span{position:relative;z-index:1;color:var(--buttercream);font-size:13px;font-weight:600;letter-spacing:.04em;}
 @media (max-width:860px){.portfolio-grid{grid-template-columns:repeat(2,1fr);}}
 @media (max-width:520px){.portfolio-grid{grid-template-columns:1fr;}}

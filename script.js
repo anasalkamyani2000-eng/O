@@ -47,19 +47,19 @@
   });
 })();
 
-(function heroTiles(){
-  const tiles = document.querySelectorAll('[data-hero-tiles] .hero-tile');
-  tiles.forEach(tile=>{
-    tile.addEventListener('click', ()=>{
-      tiles.forEach(t=>t.classList.remove('active'));
-      tile.classList.add('active');
-      // TODO once the real fly-through video is in place: seek the
-      // <video> element to this room's timestamp, e.g.
-      //   video.currentTime = ROOM_TIMESTAMPS[tile.dataset.room];
-      console.log('Selected room:', tile.dataset.room);
-    });
+const heroTileEls = document.querySelectorAll('[data-hero-tiles] .hero-tile');
+function updateHeroTiles(progress){
+  // matches the frame segments below: bath 0-0.40, office 0.40-0.70, kitchen 0.70-1
+  let active;
+  if(progress < 0.40) active = 'bathroom';
+  else if(progress < 0.70) active = 'office';
+  else active = 'kitchen';
+  heroTileEls.forEach(tile=>{
+    const isActive = tile.dataset.room === active;
+    tile.classList.toggle('active', isActive);
+    tile.classList.toggle('dimmed', !isActive);
   });
-})();
+}
 
 (function heroAnimation(){
   const wrap = document.querySelector('[data-hero-wrap]');
@@ -70,7 +70,7 @@
   const ctx = canvas.getContext('2d');
   let W, H, DPR;
 
-  const TOTAL_FRAMES = 100; // bath 1-40, office 41-70, kitchen 71-100
+  const TOTAL_FRAMES = 150; // bath 1-60, office 61-105, kitchen 106-150
   const frames = [];
   let loadedCount = 0;
   for(let i=1;i<=TOTAL_FRAMES;i++){
@@ -117,7 +117,8 @@
     let progress = total > 0 ? scrolled/total : 0;
     progress = Math.max(0, Math.min(1, progress));
     draw(progress);
-    if(copy) copy.classList.toggle('visible', progress > 0.85);
+    updateHeroTiles(progress);
+    if(copy) copy.classList.toggle('visible', progress > 0.94);
   }
   function onScroll(){
     if(!ticking){ requestAnimationFrame(update); ticking = true; }
